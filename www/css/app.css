@@ -1,0 +1,153 @@
+:root {
+  color-scheme: dark;
+  --gm-obsidian: #070b12;
+  --gm-panel: #0d1420;
+  --gm-surface: #121c2d;
+  --gm-border: #1d2a40;
+  --gm-text: #e2e8f0;
+  --gm-muted: #94a3b8;
+  --gm-dim: #64748b;
+  --gm-emerald: #10b981;
+  --gm-cyan: #06b6d4;
+  --gm-amber: #f59e0b;
+  --gm-rose: #f43f5e;
+  --gm-violet: #a855f7;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--gm-obsidian);
+  color: var(--gm-text);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.gm-body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at top right, rgba(6, 182, 212, 0.05), transparent 40%), var(--gm-obsidian);
+}
+
+.safe-top { padding-top: env(safe-area-inset-top, 0px); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* Core Telemetry Cards */
+.telemetry-card {
+  background: linear-gradient(180deg, rgba(16, 25, 41, 0.96) 0%, rgba(11, 17, 29, 0.98) 100%);
+  border: 1px solid var(--gm-border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
+}
+
+.telemetry-card-interactive {
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.telemetry-card-interactive:hover {
+  border-color: rgba(6, 182, 212, 0.55);
+  box-shadow: 0 8px 28px rgba(6, 182, 212, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+}
+
+.neon-glow-emerald { box-shadow: 0 0 12px rgba(16, 185, 129, 0.25); }
+.neon-glow-cyan { box-shadow: 0 0 12px rgba(6, 182, 212, 0.25); }
+.neon-glow-rose { box-shadow: 0 0 12px rgba(244, 63, 94, 0.28); }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.gm-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+.gm-muted { color: var(--gm-muted); }
+.gm-xs { font-size: 0.75rem; }
+
+.nav-pill-active {
+  background: rgba(6, 182, 212, 0.14) !important;
+  color: #22d3ee !important;
+  border-color: rgba(6, 182, 212, 0.45) !important;
+}
+
+.week-seg-filled { background: linear-gradient(90deg, #10b981, #06b6d4); }
+.week-seg-late { background: linear-gradient(90deg, #f59e0b, #f43f5e); }
+.week-seg-empty { background: #1a2436; }
+
+/* Cultivar draft pill active state */
+.cultivar-pill-active {
+  background: rgba(16, 185, 129, 0.16) !important;
+  border-color: rgba(16, 185, 129, 0.65) !important;
+  color: #ecfdf5 !important;
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #070b12; }
+::-webkit-scrollbar-thumb { background: #23324d; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #33486e; }
+
+/* Privacy Policy helper layout */
+.gm-policy-wrap { max-width: 820px; margin: 0 auto; padding: 32px 20px; }
+.gm-policy-card { padding: 28px; display: flex; flex-direction: column; gap: 20px; }
+.gm-policy-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--gm-border); }
+.gm-policy-title { margin: 0; font-size: 1.4rem; color: #fff; }
+.gm-policy-sec h2 { margin: 0 0 6px; font-size: 1rem; color: #22d3ee; }
+.gm-policy-sec p { margin: 0; font-size: 0.9rem; line-height: 1.6; color: #cbd5e1; }
+.gm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 9px; font-size: 0.8rem; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--gm-border); }
+.gm-btn-surface { background: var(--gm-surface); color: var(--gm-text); }
+.gm-btn-surface:hover { background: #1c2940; }
+
+/* ==================== OFFLINE FALLBACKS (when Tailwind CDN is unreachable) ==================== */
+.hidden { display: none !important; }
+header { position: sticky; top: 0; z-index: 40; background: rgba(7, 11, 18, 0.96); border-bottom: 1px solid var(--gm-border); }
+main { flex: 1; width: 100%; max-width: 1440px; margin: 0 auto; padding: 20px; }
+input, select, textarea, button { font-family: inherit; }
+input[type="text"], input[type="number"], input[type="date"], input[type="time"], input[type="url"], select, textarea {
+  background-color: var(--gm-panel);
+  color: #f8fafc;
+  border: 1px solid var(--gm-border);
+  border-radius: 8px;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--gm-cyan);
+  box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.16);
+}
+button { cursor: pointer; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; }
+pre { background: var(--gm-panel); border: 1px solid var(--gm-border); border-radius: 8px; padding: 10px; overflow-x: auto; color: #cbd5e1; }
+
+/* Modal overlay fallback */
+.gm-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(3, 6, 12, 0.82);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+.gm-modal-card {
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+/* Toast fallback */
+#toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 80;
+  max-width: min(420px, calc(100vw - 32px));
+}
+
+/* Minimal fallback grid utilities if Tailwind CDN fails to load */
+@media (min-width: 768px) {
+  .gm-fallback-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+@keyframes gm-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.gm-spin { animation: gm-spin 1s linear infinite; }
